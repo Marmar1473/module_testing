@@ -1,0 +1,34 @@
+# Үздіксіз интеграция: тесттер әр push кезінде өздігінен іске қосылады
+name: Unit tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Тәуелділіктерді орнату
+        run: pip install -r requirements.txt
+
+      - name: Тестіленетін жүйені жүктеу
+        run: python setup_sut.py
+
+      - name: Тесттерді қамтумен іске қосу
+        run: >
+          pytest --cov --cov-report=term --cov-report=html:reports/coverage
+          --html=reports/report.html --self-contained-html
+
+      - name: Есептерді сақтау
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: reports/
