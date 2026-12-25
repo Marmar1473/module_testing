@@ -1,0 +1,12 @@
+[run]
+source =
+    sut/accounts
+    sut/books
+    sut/core
+    sut/transactions
+omit =
+    */migrations/*
+    */tests.py
+    */admin.py
+    */apps.py
+    */__init__.py
