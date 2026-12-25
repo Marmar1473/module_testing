@@ -1,0 +1,12 @@
+# Тестируемая система
+Django>=4.2,<5.0
+django-environ>=0.11
+django-crispy-forms>=2.0
+crispy-bootstrap5>=2024.2
+Pillow>=10.0
+
+# Инструменты тестирования
+pytest>=8.0
+pytest-django>=4.8
+pytest-cov>=5.0
+pytest-html>=4.1
