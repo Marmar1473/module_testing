@@ -1,0 +1,8 @@
+sut/
+reports/
+.coverage
+__pycache__/
+.pytest_cache/
+venv/
+.venv/
+demo.sqlite3
